@@ -19,14 +19,19 @@ export const mcpServersConfig = {
    * TODO: Configure with:
    * - type: 'stdio' as const
    * - command: 'npx'
-   * - args: ['-y', '@modelcontextprotocol/server-github']
+   * - args: 'npx'
    * - env: { GITHUB_PERSONAL_ACCESS_TOKEN: process.env.GITHUB_TOKEN || '' }
    *
    * Note: GITHUB_TOKEN is optional (recommended for private repos and higher rate limits).
    * The GitHub MCP server expects GITHUB_PERSONAL_ACCESS_TOKEN as the env var name.
    * We map our GITHUB_TOKEN from .env to this expected name.
    */
-  github: { },
+  github: {
+  type: 'stdio' as const,
+  command: 'npx',
+  args: ['-y', '@modelcontextprotocol/server-github'],
+  env: { GITHUB_PERSONAL_ACCESS_TOKEN: process.env.GITHUB_TOKEN || '' }
+},
 
   /**
    * ESLint MCP Server
@@ -38,5 +43,10 @@ export const mcpServersConfig = {
    * - args: ['-y', '@eslint/mcp@latest']
    * - env: {}
    */
-  eslint: { }
+  eslint: {
+  type: 'stdio' as const,
+  command: 'npx',
+  args: ['-y', '@eslint/mcp@latest'],
+  env: {}
+}
 };
